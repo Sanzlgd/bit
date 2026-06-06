@@ -1,0 +1,44 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch: # Allows you to manually trigger the build from the GitHub actions tab anytime!
+
+jobs:
+  build:
+    name: Build & Package APK
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Set up Java JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: gradle
+
+    - name: Setup Gradle Caching Action
+      uses: gradle/actions/setup-gradle@v3
+
+    - name: Generate Local Gradle Wrapper
+      run: gradle wrapper
+
+    - name: Grant Execute Permission to Gradlew
+      run: chmod +x gradlew
+
+    - name: Compile and Build Debug APK
+      run: ./gradlew assembleDebug
+
+    - name: Deliver Compiled APK as Downloadable Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: Aura-Study-Premium-App
+        path: app/build/outputs/apk/debug/app-debug.apk
+        if-no-files-found: error
+        retention-days: 7
