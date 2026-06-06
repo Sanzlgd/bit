@@ -1,0 +1,6 @@
+{
+  "name": "Aura Study",
+  "description": "Futuristic Glassmorphism 12th-grade Study Dashboard with liquid aurora animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
